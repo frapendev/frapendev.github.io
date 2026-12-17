@@ -11,7 +11,7 @@ a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
 /* Bars: full width, content centred */
-header, main, footer { --w: 760px; padding-left: max(16px, 5vw, calc((100% - var(--w)) / 2)); padding-right: max(16px, 5vw, calc((100% - var(--w)) / 2)); }
+header, main, footer { --w: 1140px; padding-left: max(16px, 5vw, calc((100% - var(--w)) / 2)); padding-right: max(16px, 5vw, calc((100% - var(--w)) / 2)); }
 header { background: var(--bar); padding-top: 14px; padding-bottom: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; }
 header a { display: inline-flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 400; text-decoration: none; }
 header img { width: 40px; height: 40px; border-radius: 10px; }
@@ -49,3 +49,9 @@ li { margin-bottom: 6px; }
 /* Privacy policy and other long text */
 .doc h2 { padding-top: 22px; border-top: 1px solid var(--line); }
 .doc h1 + .muted + h2 { border-top: 0; padding-top: 0; }
+.doc p { max-width: 75ch; }
+
+/* Breadcrumb */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; color: var(--muted); margin: 0 0 24px; }
+.crumbs a { color: var(--text); text-decoration: none; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); }
+.crumbs a:hover { background: var(--chip); }
