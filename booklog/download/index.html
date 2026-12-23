@@ -4,10 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Booklog on Google Play</title>
-<!-- Bridge page to the Play Store: not linked from the site and not indexed. To change the destination, update the address in all three places below -->
+<!-- Bridge page to the Play Store: not linked from the site and not indexed.
+     On Android it opens the Play Store app, elsewhere the Play Store website.
+     To change the destination, update the app id in the script and the address in the noscript and in the button -->
 <meta name="robots" content="noindex">
-<script>location.replace("https://play.google.com/store/apps/details?id=com.francescopennella.booklog");</script>
-<meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.francescopennella.booklog">
+<script>
+const APP = "com.francescopennella.booklog";
+const WEB = "https://play.google.com/store/apps/details?id=" + APP;
+// Browsers built into other apps (Android WebView) often can't open intent links: they get the website
+const android = /Android/i.test(navigator.userAgent) && !/; wv\)|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+const TARGET = android
+  ? "intent://details?id=" + APP + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(WEB) + ";end"
+  : WEB;
+// The browser may block the automatic opening: the button uses the same address, and a tap is always allowed
+addEventListener("DOMContentLoaded", () => {
+  document.getElementById("open").href = TARGET;
+  location.replace(TARGET);
+});
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.francescopennella.booklog"></noscript>
 <meta property="og:title" content="Booklog on Google Play">
 <meta property="og:description" content="Organize your books, track your reading and explore your reading statistics.">
 <meta property="og:image" content="https://frapendev.github.io/booklog/icon.png">
@@ -19,7 +34,7 @@
 <img class="logo" src="../icon.png" alt="Booklog app icon">
 <h1>Booklog</h1>
 <p class="lead">Opening Google Play. If nothing happens, use the button below.</p>
-<div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.francescopennella.booklog">Get it on Google Play</a></div>
+<div class="actions"><a class="btn" id="open" href="https://play.google.com/store/apps/details?id=com.francescopennella.booklog">Get it on Google Play</a></div>
 </main>
 </body>
 </html>
